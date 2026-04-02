@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday 💙</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-lt: #dbeafe;
+        --sky-md: #bfdbfe;
+        --sky-dk: #60a5fa;
+        --sky-deep: #1e3a5f;
+        --accent: #3b82f6;
+        --glass: rgba(255, 255, 255, 0.55);
+        --border: rgba(255, 255, 255, 0.85);
+        --shadow: rgba(20, 30, 60, 0.1);
+        --text: #1e3a5f;
+        --muted: #60a5fa;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        font-family: "Jost", sans-serif;
+        font-weight: 300;
+        color: var(--text);
+        background: #bfdbfe;
+      }
+
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: #bfdbfe;
+      }
+
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(72px);
+        opacity: 0.35;
+        z-index: 1;
+        animation: blobDrift ease-in-out infinite alternate;
+      }
+      @keyframes blobDrift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(30px, -25px) scale(1.08);
+        }
+      }
+      .ba {
+        width: 420px;
+        height: 420px;
+        background: #93c5fd;
+        top: -130px;
+        left: -110px;
+        animation-duration: 13s;
+      }
+      .bb {
+        width: 300px;
+        height: 300px;
+        background: #93c5fd;
+        bottom: -90px;
+        right: -70px;
+        animation-duration: 17s;
+      }
+      .bc {
+        width: 200px;
+        height: 200px;
+        background: #93c5fd;
+        top: 38%;
+        right: 8%;
+        animation-duration: 11s;
+      }
+
+      .star {
+        position: fixed;
+        background: white;
+        border-radius: 50%;
+        z-index: 2;
+        pointer-events: none;
+        animation: twinkle ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.85;
+          transform: scale(1.6);
+        }
+      }
+
+      #stage {
+        position: relative;
+        z-index: 10;
+        width: 100vw;
+        height: 100vh;
+      }
+      .page {
+        display: none;
+        position: absolute;
+        inset: 0;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .page.on {
+        display: flex;
+      }
+
+      .card {
+        background: var(--glass);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1.5px solid var(--border);
+        border-radius: 30px;
+        padding: 44px 48px;
+        max-width: 480px;
+        width: 100%;
+        text-align: center;
+        box-shadow:
+          0 2px 0 rgba(255, 255, 255, 0.9) inset,
+          0 24px 60px var(--shadow),
+          0 4px 12px rgba(10, 30, 60, 0.05);
+        animation: cardUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 14px;
+        right: 14px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+      @keyframes cardUp {
+        from {
+          opacity: 0;
+          transform: translateY(36px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .display {
+        font-family: "Gilda Display", serif;
+        font-size: 30px;
+        color: var(--sky-deep);
+        line-height: 1.25;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+      }
+      .sub {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 32px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        margin-top: 24px;
+        transition:
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.25s;
+        box-shadow:
+          0 6px 24px rgba(10, 30, 60, 0.2),
+          0 1px 0 rgba(255, 255, 255, 0.2) inset;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 10px 32px rgba(10, 30, 60, 0.3);
+      }
+
+      #loadText {
+        font-family: "Gilda Display", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: var(--sky-deep);
+        min-height: 30px;
+      }
+      .caret {
+        display: inline-block;
+        width: 2px;
+        height: 20px;
+        background: var(--accent);
+        vertical-align: middle;
+        animation: cBlink 1s infinite;
+      }
+      @keyframes cBlink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .loadbar {
+        width: 220px;
+        height: 3px;
+        background: rgba(59, 130, 246, 0.15);
+        border-radius: 4px;
+        margin: 18px auto 0;
+        overflow: hidden;
+      }
+      .loadfill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.05s linear;
+      }
+
+      .pin-ring {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0 22px;
+      }
+      .ring {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 2px solid var(--sky-md);
+        transition: all 0.3s;
+      }
+      .ring.on {
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: scale(1.25);
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+      }
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(3, 62px);
+        gap: 11px;
+        justify-content: center;
+      }
+      .key {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Gilda Display", serif;
+        font-size: 20px;
+        color: var(--sky-deep);
+        background: rgba(255, 255, 255, 0.78);
+        border: 1.5px solid rgba(255, 255, 255, 0.7);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: 50px;
+        padding: 5px 18px;
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      #arena {
+        width: 100%;
+        height: 50vh;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+        position: relative;
+      }
+      .h {
+        position: absolute;
+        font-size: 27px;
+        cursor: pointer;
+        filter: drop-shadow(0 3px 6px rgba(59, 130, 246, 0.2));
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        0% {
+          top: -8%;
+          opacity: 0;
+        }
+        6% {
+          opacity: 1;
+        }
+        100% {
+          top: 108%;
+          opacity: 0;
+        }
+      }
+
+      #letter {
+        text-align: left;
+        font-family: "Gilda Display", serif;
+        font-size: 17px;
+        font-style: italic;
+        line-height: 2;
+        color: var(--sky-deep);
+        white-space: pre-line;
+        padding: 22px 26px;
+        background: rgba(255, 255, 255, 0.3);
+        border-left: 3px solid var(--sky-dk);
+        border-radius: 0 18px 18px 0;
+        margin-top: 4px;
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+
+      #winOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(10, 20, 60, 0.4);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .win-card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 32px;
+        padding: 50px 46px;
+        text-align: center;
+        max-width: 340px;
+        box-shadow: 0 28px 80px rgba(10, 20, 60, 0.15);
+        position: relative;
+      }
+      .win-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--accent);
+      }
+
+      .photo-wrap {
+        position: relative;
+        display: inline-block;
+        margin-top: 4px;
+      }
+      .photo-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 30px;
+        border: 2px solid rgba(59, 130, 246, 0.2);
+      }
+      .slide {
+        display: none;
+      }
+      .slide.show {
+        display: block;
+      }
+      .slide img {
+        width: 210px;
+        height: 290px;
+        object-fit: cover;
+        border-radius: 22px;
+        border: 3px solid white;
+        box-shadow: 0 16px 40px rgba(10, 20, 60, 0.15);
+      }
+      .sdots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .sd {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--sky-md);
+        opacity: 0.38;
+      }
+      .sd.a {
+        opacity: 1;
+        background: var(--accent);
+        transform: scale(1.5);
+      }
+
+      .tracks {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 6px;
+      }
+      .track {
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 18px;
+        padding: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          padding: 30px 20px;
+        }
+        .display {
+          font-size: 24px;
+        }
+        #arena {
+          height: 44vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg"></div>
+    <div class="blob ba"></div>
+    <div class="blob bb"></div>
+    <div class="blob bc"></div>
+    <div id="sparks"></div>
+
+    <div id="stage">
+      <div class="page on" id="loadPage">
+        <div class="card">
+          <p id="loadText"><span class="caret"></span></p>
+          <div class="loadbar"><div class="loadfill" id="lf"></div></div>
+        </div>
+      </div>
+
+      <div class="page" id="pinPage">
+        <div class="card">
+          <p class="sub">MASUKAN PIN ANDA</p>
+          <p class="display">Enter PIN 💙</p>
+          <div class="pin-ring" id="rings">
+            <div class="ring" id="r0"></div>
+            <div class="ring" id="r1"></div>
+            <div class="ring" id="r2"></div>
+            <div class="ring" id="r3"></div>
+            <div class="ring" id="r4"></div>
+            <div class="ring" id="r5"></div>
+          </div>
+          <div class="pad">
+            <div class="key">1</div>
+            <div class="key">2</div>
+            <div class="key">3</div>
+            <div class="key">4</div>
+            <div class="key">5</div>
+            <div class="key">6</div>
+            <div class="key">7</div>
+            <div class="key">8</div>
+            <div class="key">9</div>
+            <div></div>
+            <div class="key">0</div>
+            <div></div>
+          </div>
+          <p
+            id="pinMsg"
+            style="color: #e57373; font-size: 12px; margin-top: 10px"
+          ></p>
+        </div>
+      </div>
+
+      <div class="page" id="gamePage">
+        <div class="card">
+          <p class="sub">Mini Game</p>
+          <p class="display" style="margin-bottom: 12px">Catch 5 Hearts 💙</p>
+          <div class="score-pill">Score <span id="score">0</span> / 5 💙</div>
+          <div id="arena"></div>
+        </div>
+      </div>
+
+      <div class="page" id="bdPage">
+        <div class="card">
+          <p class="sub">💌 A Letter for My Love</p>
+          <p class="display">HAPPY BIRTHDAY BABYYY <p> 3/4/26</p></p>
+          <div id="letter"></div>
+          <button class="btn" onclick="go('memPage')">Next →</button>
+        </div>
+      </div>
+
+      <div class="page" id="memPage">
+        <div class="card">
+          <p class="sub">📷 </p>
+          <p class="display" style="margin-bottom: 14px">🤍</p>
+          <div class="photo-wrap">
+            <div class="slide show" id="sl0">
+              <img
+                src="https://i.pinimg.com/736x/3f/42/02/3f42025b0c9d92fc3277f3b373343eae.jpg"
+              />
+            </div>
+            <div class="slide" id="sl1">
+              <img
+                src="https://i.pinimg.com/736x/af/93/05/af9305d0f3e942078f04b9892cc84a9e.jpg"
+              />
+            </div>
+            <div class="slide" id="sl2">
+              <img
+                src="https://i.pinimg.com/736x/eb/b1/bf/ebb1bfd8c6f419653497d05589577658.jpg"
+              />
+            </div>
+            <div class="slide" id="sl3">
+              <img
+                src="https://i.pinimg.com/736x/21/d3/b4/21d3b4261570b452d984056512538c25.jpg"
+              />
+            </div>
+          </div>
+          <div class="sdots">
+            <div class="sd a" id="sd0"></div>
+            <div class="sd" id="sd1"></div>
+            <div class="sd" id="sd2"></div>
+            <div class="sd" id="sd3"></div>
+          </div>
+          <button class="btn" onclick="go('musicPage')">Music For You →</button>
+        </div>
+      </div>
+
+      <div class="page" id="musicPage">
+        <div class="card">
+          <p class="sub">🎶 Playlist</p>
+          <p class="display" style="margin-bottom: 14px">Songs For You</p>
+          <div class="tracks">
+            <div class="track">
+              <iframe
+                src="https://open.spotify.com/embed/track/13CwOTXUgBugeBByE9oIWb"
+                width="100%"
+                height="80"
+                frameborder="0"
+              ></iframe>
+            </div>
+            <div class="track">
+              <iframe
+                src="https://open.spotify.com/embed/track/4rI0NizSfiznjjwYRGcPlW"
+                width="100%"
+                height="80"
+                frameborder="0"
+              ></iframe>
+            </div>
+            <div class="track">
+              <iframe
+                src="https://open.spotify.com/embed/track/5y2ijHECwFYWqcAHKTZgzD"
+                width="100%"
+                height="80"
+                frameborder="0"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="winOverlay">
+      <div class="win-card">
+        <span style="font-size: 50px">💙</span>
+        <p class="display" style="font-size: 24px; margin: 10px 0">
+          You Win 💕
+        </p>
+        <p style="font-size: 14px; color: #1e3a5f; line-height: 1.6">
+          "You caught my heart again 🥺💙
+        </p>
+        <button class="btn" onclick="openBd()">Open Your Surprise 🎁</button>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        for (let i = 0; i < 70; i++) {
+          const s = document.createElement("div");
+          s.className = "star";
+          const z = Math.random() * 3 + 1;
+          s.style.cssText = `width:${z}px;height:${z}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;animation-duration:${2 + Math.random() * 4}s;`;
+          document.getElementById("sparks").appendChild(s);
+        }
+      })();
+
+      function go(id) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("on"));
+        document.getElementById(id).classList.add("on");
+        if (id === "memPage") {
+          clearTimeout(sT);
+          si = 0;
+          showSlide();
+        }
+      }
+
+      const str = "Preparing something sweet for you 🥰💌";
+      let li = 0;
+      const ltEl = document.getElementById("loadText");
+      const lfEl = document.getElementById("lf");
+      (function t() {
+        if (li < str.length) {
+          ltEl.innerHTML = str.slice(0, ++li) + '<span class="caret"></span>';
+          lfEl.style.width = (li / str.length) * 100 + "%";
+          setTimeout(t, 80);
+        } else {
+          setTimeout(() => go("pinPage"), 800);
+        }
+      })();
+
+      let pin = "";
+      document.querySelectorAll(".key").forEach((k) => {
+        k.addEventListener("click", () => {
+          if (pin.length >= 6) return;
+          pin += k.innerText;
+          for (let i = 0; i < 6; i++)
+            document
+              .getElementById("r" + i)
+              .classList.toggle("on", i < pin.length);
+          if (pin.length === 6) {
+            if (pin === "888888") {
+              setTimeout(startGame, 300);
+            } else {
+              const m = document.getElementById("pinMsg");
+              m.innerText = "PIN salah coba lagi";
+              setTimeout(() => {
+                pin = "";
+                for (let i = 0; i < 6; i++)
+                  document.getElementById("r" + i).classList.remove("on");
+                m.innerText = "";
+              }, 1000);
+            }
+          }
+        });
+      });
+
+      let score = 0,
+        gIv;
+      const EM = ["💙", "💙", "💙", "💙"];
+      function startGame() {
+        go("gamePage");
+        score = 0;
+        document.getElementById("score").innerText = 0;
+        gIv = setInterval(spawnH, 700);
+      }
+      function spawnH() {
+        if (!document.getElementById("gamePage").classList.contains("on")) {
+          clearInterval(gIv);
+          return;
+        }
+        const arena = document.getElementById("arena");
+        const h = document.createElement("div");
+        h.className = "h";
+        h.innerText = EM[Math.floor(Math.random() * EM.length)];
+        h.style.left = 5 + Math.random() * 90 + "%";
+        h.style.animationDuration = 2 + Math.random() * 2 + "s";
+        h.onclick = () => {
+          score++;
+          document.getElementById("score").innerText = score;
+          h.remove();
+          if (score >= 5) {
+            clearInterval(gIv);
+            document.getElementById("winOverlay").style.display = "flex";
+          }
+        };
+        arena.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+      }
+
+      function openBd() {
+        document.getElementById("winOverlay").style.display = "none";
+        go("bdPage");
+        typeLetter();
+      }
+
+      const ltxt = `haiii, selamat ulang tahun ke-19 babyy !! semoga harini hari yang alip akan simpan sebagai kenangan indah hihi 🤍
+
+terima kasih sebab sudi sama-sama dengan saya semulaa, saya nda expect pun yang kita bakal bersama semula, saya hargai apa yang alip buat untuk dapatkan saya semula, i see ur effort and i appreciate it 🤍 terima kasih sebab selalu ada sama saya, i love you babyyy, semoga hubungan kita akan kekal, saya tau nanti akan ada susah senang dalam relay kita, kan wajar untuk setiap hubungan ada masalah kann tapi saya harap supaya kita bole selesaikan semua dgn baik” jaa, dan saya pun akan cuba untuk sentiasa buat yang terbaik untuk relay kita 💙 saya minta maaf kalau selamani saya selalu buat salah tapi satu yang saya mau bgitau, saya sayang alip sangat”, kalau hilang alip lagi saya ndtau apa jadi 😔 tapi saya percaya alip nd akan mungkir janji dia hihi 😝 saya ndmau sedih” ni, saya nd pandai juga buat karangan mau tunjukkan apa yang saya rasa
+
+saya doakan semoga hari hari alip sentiasa baik dan urusan sentiasa lancar hihi. i will always support u no matter what happen, caiyokkkk !! semangattt menjalani ldr babyyy 🤍
+
+once againnn, HAPPY BIRTHDAY BABYYYY I LOVE YOUUUU 💞💞`;
+      let lj = 0;
+      function typeLetter() {
+        lj = 0;
+        const el = document.getElementById("letter");
+        el.innerHTML = "";
+        (function t() {
+          if (lj < ltxt.length) {
+            el.innerHTML += ltxt[lj++];
+            el.scrollTop = el.scrollHeight;
+            setTimeout(t, 40);
+          }
+        })();
+      }
+
+      let si = 0,
+        sT;
+      function showSlide() {
+        for (let i = 0; i < 4; i++) {
+          document.getElementById("sl" + i).classList.toggle("show", i === si);
+          document.getElementById("sd" + i).classList.toggle("a", i === si);
+        }
+        si = (si + 1) % 4;
+        sT = setTimeout(showSlide, 2500);
+      }
+    </script>
+  </body>
+</html>
